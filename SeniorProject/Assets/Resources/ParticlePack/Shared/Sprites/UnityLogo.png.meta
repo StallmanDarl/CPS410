@@ -3,10 +3,10 @@ guid: e9980ad31e8dba04aa8110ba611c69d8
 AssetOrigin:
   serializedVersion: 1
   productId: 127325
-  packageName: Particle Pack
-  packageVersion: 3.1
+  packageName: Particle Pack | Starter Assets
+  packageVersion: 3.3
   assetPath: Assets/Resources/ParticlePack/Shared/Sprites/UnityLogo.png
-  uploadId: 896138
+  uploadId: 1015842
 TextureImporter:
   internalIDToNameTable:
   - first:
