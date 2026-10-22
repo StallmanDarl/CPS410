@@ -14,10 +14,14 @@ public class PlayerMovement : MonoBehaviour
     [Header("Gravity")]
     [SerializeField] private float gravity = -20f;
 
+    [Header("Interaction")]
+    [SerializeField] private QuestionUI questionUI;
+
     private CharacterController controller;
     private PlayerInputHandler inputHandler;
 
     private Vector3 verticalVelocity;
+    private Vector3 horizontalMovement;
 
     private void Awake()
     {
@@ -27,62 +31,45 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (questionUI != null && questionUI.IsOpen)
+            return;
+
         HandleMovement();
         HandleGravity();
         HandleJump();
-
         ApplyMovement();
-
-        inputHandler.ClearOneFrameInputs();
     }
 
     private void HandleMovement()
     {
         Vector2 input = inputHandler.MoveInput;
 
-        // Convert the 2D input into a 3D movement direction.
-        Vector3 moveDirection = new Vector3(input.x, 0f, input.y);
+        Vector3 moveDirection =
+            new Vector3(input.x, 0f, input.y);
 
-        // Prevent diagonal movement from being faster.
         moveDirection = Vector3.ClampMagnitude(moveDirection, 1f);
-
-        // Move relative to the direction the player is facing.
         moveDirection = transform.TransformDirection(moveDirection);
 
         float currentSpeed = inputHandler.SprintHeld
             ? sprintSpeed
             : walkSpeed;
 
-        // Store the horizontal movement.
         horizontalMovement = moveDirection * currentSpeed;
     }
-
-    private Vector3 horizontalMovement;
 
     private void HandleGravity()
     {
         if (controller.isGrounded && verticalVelocity.y < 0f)
-        {
-            // Keeps the player grounded instead of accumulating downward speed.
             verticalVelocity.y = -2f;
-        }
 
         verticalVelocity.y += gravity * Time.deltaTime;
     }
 
     private void HandleJump()
     {
-        if (!inputHandler.JumpPressed)
-        {
+        if (!inputHandler.JumpPressed || !controller.isGrounded)
             return;
-        }
 
-        if (!controller.isGrounded)
-        {
-            return;
-        }
-
-        // Calculate the initial upward velocity required for the jump height.
         verticalVelocity.y = Mathf.Sqrt(
             jumpHeight * -2f * gravity
         );
@@ -90,10 +77,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void ApplyMovement()
     {
-        Vector3 finalMovement = horizontalMovement + verticalVelocity;
+        Vector3 finalMovement =
+            horizontalMovement + verticalVelocity;
 
-        // CharacterController.Move expects a movement delta,
-        // so multiply velocity by Time.deltaTime.
         controller.Move(finalMovement * Time.deltaTime);
     }
 }

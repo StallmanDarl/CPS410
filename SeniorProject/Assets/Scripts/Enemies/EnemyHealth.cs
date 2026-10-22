@@ -6,35 +6,50 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private int maxHealth = 100;
 
     private int currentHealth;
-    private bool isDead = false;
+    private bool isDead;
 
-    private void Start()
+    private EnemyRespawner respawner;
+
+    private void Awake()
     {
         currentHealth = maxHealth;
     }
 
+    public void SetRespawner(EnemyRespawner owner)
+    {
+        respawner = owner;
+    }
+
     public void TakeDamage(int damage)
     {
-        if (isDead)
-        {
+        if (isDead || damage <= 0)
             return;
-        }
 
-        currentHealth -= damage;
+        currentHealth = Mathf.Max(0, currentHealth - damage);
 
-        Debug.Log("Enemy took " + damage + " damage. Health: " + currentHealth);
+        Debug.Log(
+            "Enemy took " + damage +
+            " damage. Health: " + currentHealth
+        );
 
         if (currentHealth <= 0)
-        {
             Die();
-        }
     }
 
     private void Die()
     {
+        if (isDead)
+            return;
+
         isDead = true;
 
         Debug.Log("Enemy died.");
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.AddKnowledge(5);
+
+        if (respawner != null)
+            respawner.NotifyEnemyDefeated(gameObject);
 
         Destroy(gameObject);
     }

@@ -1,67 +1,104 @@
 using UnityEngine;
+using System.Collections;
+using TMPro;
 
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     [SerializeField] private float maxHealth = 100f;
+    [SerializeField] private float respawnDelay = 1f;
+    [SerializeField] private TMP_Text healthText;
+    [SerializeField] private DamageOverlayUI damageOverlay;
 
     private float currentHealth;
+    private Vector3 spawnPosition;
+    private Quaternion spawnRotation;
+    private bool respawning;
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
-
     public bool IsDead => currentHealth <= 0f;
+    public CameraShake cameraShake;
+    public float shakeDuration = 0.2f;
+    public float shakeMagnitude = 0.15f;
 
     private void Awake()
     {
         currentHealth = maxHealth;
+        spawnPosition = transform.position;
+        spawnRotation = transform.rotation;
+        UpdateHealthUI();
     }
 
     public void TakeDamage(float damage)
     {
-        if (IsDead)
-        {
+        if (IsDead || respawning || damage <= 0f)
             return;
-        }
 
-        damage = Mathf.Max(0f, damage);
-
-        currentHealth -= damage;
-        currentHealth = Mathf.Clamp(
-            currentHealth,
-            0f,
-            maxHealth
-        );
+        currentHealth = Mathf.Max(0f, currentHealth - damage);
+        StartCoroutine(cameraShake.Shake(shakeDuration, shakeMagnitude));
+        UpdateHealthUI();
 
         Debug.Log("Player Health: " + currentHealth);
 
-        if (IsDead)
+        if (damageOverlay != null)
         {
-            Die();
+            damageOverlay.Flash();
         }
+
+        if (IsDead)
+            StartCoroutine(RespawnPlayer());
     }
 
     public void Heal(float amount)
     {
-        if (IsDead)
-        {
+        if (IsDead || amount <= 0f)
             return;
-        }
 
-        amount = Mathf.Max(0f, amount);
-
-        currentHealth += amount;
-        currentHealth = Mathf.Clamp(
-            currentHealth,
-            0f,
-            maxHealth
+        currentHealth = Mathf.Min(
+            maxHealth, 
+            currentHealth + amount
         );
+
+        UpdateHealthUI();
 
         Debug.Log("Player Health: " + currentHealth);
     }
 
-    private void Die()
+    private IEnumerator RespawnPlayer()
     {
-        Debug.Log("Player Died!");
+        respawning = true;
+
+        yield return new WaitForSeconds(respawnDelay);
+
+        CharacterController controller =
+            GetComponent<CharacterController>();
+
+        if (controller != null)
+            controller.enabled = false;
+
+        transform.SetPositionAndRotation(
+            spawnPosition,
+            spawnRotation
+        );
+
+        if (controller != null)
+            controller.enabled = true;
+
+        currentHealth = maxHealth;
+        UpdateHealthUI();
+        respawning = false;
+
+        Debug.Log("Player respawned.");
+    }
+
+    private void UpdateHealthUI()
+    {
+        if (healthText != null)
+        {
+            healthText.text =
+                "Health: " + Mathf.CeilToInt(currentHealth) +
+                " / " + Mathf.CeilToInt(maxHealth);
+        }
     }
 }

@@ -1,0 +1,379 @@
+{
+  "questions": [
+    {
+      "id": "SCI-01",
+      "subject": "Science",
+      "gradeLevel": 0,
+      "gradeLabel": "Kindergarten",
+      "difficulty": "Easy",
+      "question": "What do plants need to grow?",
+      "answers": [
+        "Water, sunlight, air, and nutrients",
+        "Candy, milk, and toys",
+        "Rocks, paper, and plastic",
+        "Darkness, soda, and sand"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "SCI-02",
+      "subject": "Science",
+      "gradeLevel": 0,
+      "gradeLabel": "Kindergarten",
+      "difficulty": "Easy",
+      "question": "What gives Earth most of its natural light during the day?",
+      "answers": [
+        "The Moon",
+        "The Sun",
+        "The stars",
+        "Lightning"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "SCI-03",
+      "subject": "Science",
+      "gradeLevel": 1,
+      "gradeLabel": "Grade 1",
+      "difficulty": "Easy",
+      "question": "Which body part do we use to hear sounds?",
+      "answers": [
+        "Eyes",
+        "Nose",
+        "Ears",
+        "Tongue"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "SCI-04",
+      "subject": "Science",
+      "gradeLevel": 1,
+      "gradeLabel": "Grade 1",
+      "difficulty": "Easy",
+      "question": "What happens when ice gets warm enough?",
+      "answers": [
+        "It turns into wood.",
+        "It becomes a rock.",
+        "It disappears permanently.",
+        "It melts into liquid water."
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "SCI-05",
+      "subject": "Science",
+      "gradeLevel": 2,
+      "gradeLabel": "Grade 2",
+      "difficulty": "Easy",
+      "question": "How many legs does an insect have?",
+      "answers": [
+        "6",
+        "4",
+        "8",
+        "10"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "SCI-06",
+      "subject": "Science",
+      "gradeLevel": 2,
+      "gradeLabel": "Grade 2",
+      "difficulty": "Easy",
+      "question": "What is it called when water vapor cools and turns into liquid water?",
+      "answers": [
+        "Evaporation",
+        "Condensation",
+        "Sublimation",
+        "Freezing"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "SCI-07",
+      "subject": "Science",
+      "gradeLevel": 3,
+      "gradeLabel": "Grade 3",
+      "difficulty": "Easy",
+      "question": "What force pulls objects toward Earth?",
+      "answers": [
+        "Magnetism",
+        "Friction",
+        "Gravity",
+        "Electricity"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "SCI-08",
+      "subject": "Science",
+      "gradeLevel": 3,
+      "gradeLabel": "Grade 3",
+      "difficulty": "Easy",
+      "question": "What stage comes immediately after the caterpillar in a butterfly's life cycle?",
+      "answers": [
+        "Adult butterfly",
+        "Egg",
+        "Tadpole",
+        "Pupa (chrysalis)"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "SCI-09",
+      "subject": "Science",
+      "gradeLevel": 4,
+      "gradeLabel": "Grade 4",
+      "difficulty": "Easy",
+      "question": "What causes day and night on Earth?",
+      "answers": [
+        "Earth's rotation on its axis",
+        "The Moon blocking the Sun each night",
+        "Earth moving closer to the Sun",
+        "The Sun traveling around Earth"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "SCI-10",
+      "subject": "Science",
+      "gradeLevel": 4,
+      "gradeLabel": "Grade 4",
+      "difficulty": "Easy",
+      "question": "What is a producer in a food chain?",
+      "answers": [
+        "An animal that eats other animals",
+        "An organism, such as a plant, that makes its own food",
+        "An organism that can only eat dead material",
+        "An organism that obtains all its energy by eating plants"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "SCI-11",
+      "subject": "Science",
+      "gradeLevel": 5,
+      "gradeLabel": "Grade 5",
+      "difficulty": "Medium",
+      "question": "What is the main function of a plant's roots?",
+      "answers": [
+        "Producing flowers and seeds",
+        "Absorbing sunlight for photosynthesis",
+        "Absorbing water and nutrients and anchoring the plant",
+        "Releasing pollen into the air"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "SCI-12",
+      "subject": "Science",
+      "gradeLevel": 5,
+      "gradeLabel": "Grade 5",
+      "difficulty": "Medium",
+      "question": "What are the three common states of matter?",
+      "answers": [
+        "Hot, warm, and cold",
+        "Heavy, medium, and light",
+        "Metal, wood, and plastic",
+        "Solid, liquid, and gas"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "SCI-13",
+      "subject": "Science",
+      "gradeLevel": 6,
+      "gradeLabel": "Grade 6",
+      "difficulty": "Medium",
+      "question": "What causes the seasons on Earth?",
+      "answers": [
+        "The tilt of Earth's axis as Earth orbits the Sun",
+        "Earth's changing distance from the Moon",
+        "The Sun becoming hotter every summer",
+        "Earth's rotation slowing down in winter"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "SCI-14",
+      "subject": "Science",
+      "gradeLevel": 6,
+      "gradeLabel": "Grade 6",
+      "difficulty": "Medium",
+      "question": "Is melting ice a physical or chemical change?",
+      "answers": [
+        "Chemical change",
+        "Physical change",
+        "Nuclear reaction",
+        "Biological change"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "SCI-15",
+      "subject": "Science",
+      "gradeLevel": 7,
+      "gradeLabel": "Grade 7",
+      "difficulty": "Medium",
+      "question": "What is the original energy source for most ecosystems?",
+      "answers": [
+        "Earth's magnetic field",
+        "The Moon",
+        "Sunlight",
+        "Ocean tides"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "SCI-16",
+      "subject": "Science",
+      "gradeLevel": 7,
+      "gradeLabel": "Grade 7",
+      "difficulty": "Medium",
+      "question": "What happens to an object's acceleration when all the forces acting on it are balanced?",
+      "answers": [
+        "It increases continuously.",
+        "It decreases continuously.",
+        "It must move backward.",
+        "Its acceleration is zero."
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "SCI-17",
+      "subject": "Science",
+      "gradeLevel": 8,
+      "gradeLabel": "Grade 8",
+      "difficulty": "Medium",
+      "question": "What is the chemical formula for water?",
+      "answers": [
+        "H2O",
+        "CO2",
+        "O2",
+        "H2O2"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "SCI-18",
+      "subject": "Science",
+      "gradeLevel": 8,
+      "gradeLabel": "Grade 8",
+      "difficulty": "Medium",
+      "question": "What is the primary function of DNA?",
+      "answers": [
+        "Transporting oxygen through the blood",
+        "Storing and transmitting genetic information",
+        "Breaking down food in the stomach",
+        "Producing movement in muscles"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "SCI-19",
+      "subject": "Science",
+      "gradeLevel": 9,
+      "gradeLabel": "Grade 9",
+      "difficulty": "Hard",
+      "question": "Which equation represents the overall process of photosynthesis?",
+      "answers": [
+        "C6H12O6 + 6O2 -> 6CO2 + 6H2O + energy",
+        "2H2 + O2 -> 2H2O",
+        "6CO2 + 6H2O + light energy -> C6H12O6 + 6O2",
+        "2Na + Cl2 -> 2NaCl"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "SCI-20",
+      "subject": "Science",
+      "gradeLevel": 9,
+      "gradeLabel": "Grade 9",
+      "difficulty": "Hard",
+      "question": "In undisturbed sedimentary rock layers, which layers are generally the oldest?",
+      "answers": [
+        "The top layers",
+        "The middle layers",
+        "All layers are the same age.",
+        "The bottom layers"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "SCI-21",
+      "subject": "Science",
+      "gradeLevel": 10,
+      "gradeLabel": "Grade 10",
+      "difficulty": "Hard",
+      "question": "Which equation represents Newton's Second Law of Motion?",
+      "answers": [
+        "F = ma",
+        "E = mc²",
+        "V = IR",
+        "P = IV"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "SCI-22",
+      "subject": "Science",
+      "gradeLevel": 10,
+      "gradeLabel": "Grade 10",
+      "difficulty": "Hard",
+      "question": "How much greater is the hydrogen ion concentration of a solution with pH 3 than one with pH 5?",
+      "answers": [
+        "2 times greater",
+        "100 times greater",
+        "10 times greater",
+        "1,000 times greater"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "SCI-23",
+      "subject": "Science",
+      "gradeLevel": 11,
+      "gradeLabel": "Grade 11",
+      "difficulty": "Hard",
+      "question": "What is meiosis, and why is it important?",
+      "answers": [
+        "Cell division that produces two genetically identical body cells",
+        "A process that converts sunlight into chemical energy",
+        "Cell division that produces haploid cells and contributes to genetic variation",
+        "The movement of water across a cell membrane"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "SCI-24",
+      "subject": "Science",
+      "gradeLevel": 12,
+      "gradeLabel": "Grade 12",
+      "difficulty": "Hard",
+      "question": "According to Le Châtelier's principle, what generally happens when additional dissolved reactant is added to a chemical system at equilibrium?",
+      "answers": [
+        "The reaction permanently stops.",
+        "The equilibrium constant always doubles.",
+        "The equilibrium necessarily shifts toward the reactants.",
+        "The equilibrium shifts toward the products to consume some of the added reactant."
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "SCI-25",
+      "subject": "Science",
+      "gradeLevel": 12,
+      "gradeLabel": "Grade 12",
+      "difficulty": "Hard",
+      "question": "In Hardy-Weinberg equilibrium, if the frequency of a recessive phenotype is 0.09, what is the expected frequency of heterozygotes?",
+      "answers": [
+        "0.42 (42%)",
+        "0.09 (9%)",
+        "0.70 (70%)",
+        "0.49 (49%)"
+      ],
+      "correctAnswerIndex": 0
+    }
+  ]
+}

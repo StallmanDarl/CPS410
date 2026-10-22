@@ -1,0 +1,379 @@
+{
+  "questions": [
+    {
+      "id": "HIST-01",
+      "subject": "History",
+      "gradeLevel": 0,
+      "gradeLabel": "Kindergarten",
+      "difficulty": "Easy",
+      "question": "Why do classrooms have rules?",
+      "answers": [
+        "To make learning impossible",
+        "To keep everyone safe and help people work together",
+        "To stop students from asking questions",
+        "To make the school day longer"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "HIST-02",
+      "subject": "History",
+      "gradeLevel": 0,
+      "gradeLabel": "Kindergarten",
+      "difficulty": "Easy",
+      "question": "What does a map help us do?",
+      "answers": [
+        "Cook food",
+        "Measure temperature",
+        "Find places and understand locations",
+        "Tell how old someone is"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "HIST-03",
+      "subject": "History",
+      "gradeLevel": 1,
+      "gradeLabel": "Grade 1",
+      "difficulty": "Easy",
+      "question": "What is a community?",
+      "answers": [
+        "A type of transportation",
+        "A country with no people",
+        "A kind of mountain",
+        "A group of people who live or work in the same area"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "HIST-04",
+      "subject": "History",
+      "gradeLevel": 1,
+      "gradeLabel": "Grade 1",
+      "difficulty": "Easy",
+      "question": "What does a country's flag represent?",
+      "answers": [
+        "Its national identity",
+        "Its weather forecast",
+        "The number of its rivers",
+        "The age of its buildings"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "HIST-05",
+      "subject": "History",
+      "gradeLevel": 2,
+      "gradeLabel": "Grade 2",
+      "difficulty": "Easy",
+      "question": "What direction is opposite north?",
+      "answers": [
+        "East",
+        "South",
+        "West",
+        "Northeast"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "HIST-06",
+      "subject": "History",
+      "gradeLevel": 2,
+      "gradeLabel": "Grade 2",
+      "difficulty": "Easy",
+      "question": "Is a haircut a good or a service?",
+      "answers": [
+        "A natural resource",
+        "A manufactured good",
+        "A service",
+        "A raw material"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "HIST-07",
+      "subject": "History",
+      "gradeLevel": 3,
+      "gradeLabel": "Grade 3",
+      "difficulty": "Easy",
+      "question": "Which is an example of a responsibility of local government?",
+      "answers": [
+        "Declaring war against another country",
+        "Printing money for the nation",
+        "Negotiating international treaties",
+        "Providing public safety and maintaining local roads"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "HIST-08",
+      "subject": "History",
+      "gradeLevel": 3,
+      "gradeLabel": "Grade 3",
+      "difficulty": "Easy",
+      "question": "What is a natural resource?",
+      "answers": [
+        "Something useful that comes from nature, such as water or trees",
+        "Something that must be manufactured in a factory",
+        "A product that can only be purchased online",
+        "Something made entirely from plastic"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "HIST-09",
+      "subject": "History",
+      "gradeLevel": 4,
+      "gradeLabel": "Grade 4",
+      "difficulty": "Easy",
+      "question": "What does a compass rose show on a map?",
+      "answers": [
+        "The population of a city",
+        "Directions such as north, south, east, and west",
+        "The number of buildings in an area",
+        "The age of the map"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "HIST-10",
+      "subject": "History",
+      "gradeLevel": 4,
+      "gradeLabel": "Grade 4",
+      "difficulty": "Easy",
+      "question": "Why do people and countries trade?",
+      "answers": [
+        "To prevent people from buying goods",
+        "To eliminate the need for money everywhere",
+        "To exchange goods and services and obtain things they need or want",
+        "To make every country produce exactly the same products"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "HIST-11",
+      "subject": "History",
+      "gradeLevel": 5,
+      "gradeLabel": "Grade 5",
+      "difficulty": "Medium",
+      "question": "In what year was the United States Declaration of Independence adopted?",
+      "answers": [
+        "1492",
+        "1620",
+        "1789",
+        "1776"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "HIST-12",
+      "subject": "History",
+      "gradeLevel": 5,
+      "gradeLabel": "Grade 5",
+      "difficulty": "Medium",
+      "question": "What is the purpose of checks and balances in the U.S. government?",
+      "answers": [
+        "To prevent one branch of government from becoming too powerful",
+        "To give the president complete control of Congress",
+        "To eliminate the need for elections",
+        "To allow state governors to appoint all federal judges"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "HIST-13",
+      "subject": "History",
+      "gradeLevel": 6,
+      "gradeLabel": "Grade 6",
+      "difficulty": "Medium",
+      "question": "Which ancient civilization developed along the Nile River?",
+      "answers": [
+        "Ancient Maya civilization",
+        "Ancient Egyptian civilization",
+        "Ancient Roman civilization",
+        "Ancient Inca civilization"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "HIST-14",
+      "subject": "History",
+      "gradeLevel": 6,
+      "gradeLabel": "Grade 6",
+      "difficulty": "Medium",
+      "question": "What does longitude measure?",
+      "answers": [
+        "Distance above sea level",
+        "Position north or south of the Equator",
+        "Position east or west of the Prime Meridian",
+        "Average temperature in a location"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "HIST-15",
+      "subject": "History",
+      "gradeLevel": 7,
+      "gradeLabel": "Grade 7",
+      "difficulty": "Medium",
+      "question": "What is a primary source in history?",
+      "answers": [
+        "A modern textbook summarizing ancient events",
+        "A fictional movie inspired by historical events",
+        "A modern encyclopedia article about a past war",
+        "Firsthand evidence from the period or event being studied"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "HIST-16",
+      "subject": "History",
+      "gradeLevel": 7,
+      "gradeLabel": "Grade 7",
+      "difficulty": "Medium",
+      "question": "What is a push factor in migration?",
+      "answers": [
+        "A condition, such as war or poverty, that encourages people to leave a place",
+        "A benefit, such as better job opportunities, that attracts people to a new place",
+        "A law requiring everyone to remain in their birthplace",
+        "A method for measuring population density"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "HIST-17",
+      "subject": "History",
+      "gradeLevel": 8,
+      "gradeLabel": "Grade 8",
+      "difficulty": "Medium",
+      "question": "How many U.S. states must ratify a proposed constitutional amendment for it to become part of the Constitution?",
+      "answers": [
+        "One-half of the states (25 of 50)",
+        "Three-fourths of the states (38 of 50)",
+        "One-fourth of the states (13 of 50)",
+        "All 50 states"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "HIST-18",
+      "subject": "History",
+      "gradeLevel": 8,
+      "gradeLabel": "Grade 8",
+      "difficulty": "Medium",
+      "question": "What was Reconstruction after the American Civil War?",
+      "answers": [
+        "The period when the original thirteen colonies were established",
+        "The rebuilding of Europe after World War II",
+        "The period of rebuilding the Union and addressing the rights and status of formerly enslaved people",
+        "The period when the United States purchased Alaska"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "HIST-19",
+      "subject": "History",
+      "gradeLevel": 9,
+      "gradeLabel": "Grade 9",
+      "difficulty": "Hard",
+      "question": "What event in 1914 helped trigger World War I?",
+      "answers": [
+        "The bombing of Pearl Harbor",
+        "The signing of the Treaty of Versailles",
+        "The fall of the Berlin Wall",
+        "The assassination of Archduke Franz Ferdinand"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "HIST-20",
+      "subject": "History",
+      "gradeLevel": 9,
+      "gradeLabel": "Grade 9",
+      "difficulty": "Hard",
+      "question": "What is opportunity cost in economics?",
+      "answers": [
+        "The value of the next-best alternative given up when making a choice",
+        "The total amount of money in a country's economy",
+        "The sales tax charged on a purchase",
+        "The total number of products a company manufactures"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "HIST-21",
+      "subject": "History",
+      "gradeLevel": 10,
+      "gradeLabel": "Grade 10",
+      "difficulty": "Hard",
+      "question": "What is representative democracy?",
+      "answers": [
+        "A system where one ruler inherits all political power",
+        "A system where citizens elect representatives to make government decisions",
+        "A system where citizens are prohibited from voting",
+        "A government controlled entirely by military officers"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "HIST-22",
+      "subject": "History",
+      "gradeLevel": 10,
+      "gradeLabel": "Grade 10",
+      "difficulty": "Hard",
+      "question": "What generally happens to the equilibrium price of a product when demand increases but supply remains unchanged?",
+      "answers": [
+        "The price always falls to zero.",
+        "The price necessarily stays the same.",
+        "The price increases.",
+        "The price becomes unrelated to market conditions."
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "HIST-23",
+      "subject": "History",
+      "gradeLevel": 11,
+      "gradeLabel": "Grade 11",
+      "difficulty": "Hard",
+      "question": "What was a major purpose of the U.S. Civil Rights Act of 1964?",
+      "answers": [
+        "To establish the first American colonies",
+        "To create the Federal Reserve System",
+        "To abolish the Electoral College",
+        "To prohibit certain forms of discrimination, including in public accommodations and employment"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "HIST-24",
+      "subject": "History",
+      "gradeLevel": 12,
+      "gradeLabel": "Grade 12",
+      "difficulty": "Hard",
+      "question": "What is the difference between fiscal policy and monetary policy?",
+      "answers": [
+        "Fiscal policy involves government spending and taxation, while monetary policy involves central bank tools that influence financial conditions and the economy.",
+        "Fiscal policy regulates weather, while monetary policy regulates international borders.",
+        "Fiscal policy is controlled only by private banks, while monetary policy is controlled only by local school boards.",
+        "Fiscal policy determines criminal laws, while monetary policy determines election outcomes."
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "HIST-25",
+      "subject": "History",
+      "gradeLevel": 12,
+      "gradeLabel": "Grade 12",
+      "difficulty": "Hard",
+      "question": "What is the difference between federalism and separation of powers in the United States?",
+      "answers": [
+        "Federalism eliminates state governments, while separation of powers eliminates federal courts.",
+        "Federalism divides authority between national and state governments, while separation of powers divides federal authority among the legislative, executive, and judicial branches.",
+        "Federalism gives all power to the president, while separation of powers gives all power to Congress.",
+        "Federalism refers only to taxation, while separation of powers refers only to elections."
+      ],
+      "correctAnswerIndex": 1
+    }
+  ]
+}
