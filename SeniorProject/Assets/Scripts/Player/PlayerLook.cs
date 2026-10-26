@@ -5,15 +5,14 @@ public class PlayerLook : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform cameraPivot;
+    [SerializeField] private QuestionUI questionUI;
 
     [Header("Mouse Settings")]
     [SerializeField] private float lookSensitivity = 0.1f;
-
     [SerializeField] private float minimumPitch = -80f;
     [SerializeField] private float maximumPitch = 80f;
 
     private PlayerInputHandler inputHandler;
-
     private float cameraPitch;
 
     private void Awake()
@@ -28,6 +27,9 @@ public class PlayerLook : MonoBehaviour
 
     private void Update()
     {
+        if (questionUI != null && questionUI.IsOpen)
+            return;
+
         HandleLook();
     }
 
@@ -35,14 +37,11 @@ public class PlayerLook : MonoBehaviour
     {
         Vector2 lookInput = inputHandler.LookInput;
 
-        float mouseX = lookInput.x * lookSensitivity;
-        float mouseY = lookInput.y * lookSensitivity;
+        transform.Rotate(
+            Vector3.up * lookInput.x * lookSensitivity
+        );
 
-        // Rotate the player horizontally.
-        transform.Rotate(Vector3.up * mouseX);
-
-        // Rotate the camera vertically.
-        cameraPitch -= mouseY;
+        cameraPitch -= lookInput.y * lookSensitivity;
 
         cameraPitch = Mathf.Clamp(
             cameraPitch,
@@ -50,8 +49,11 @@ public class PlayerLook : MonoBehaviour
             maximumPitch
         );
 
-        cameraPivot.localRotation =
-            Quaternion.Euler(cameraPitch, 0f, 0f);
+        if (cameraPivot != null)
+        {
+            cameraPivot.localRotation =
+                Quaternion.Euler(cameraPitch, 0f, 0f);
+        }
     }
 
     private void LockCursor()

@@ -1,0 +1,379 @@
+{
+  "questions": [
+    {
+      "id": "ENGLISH-01",
+      "subject": "English",
+      "gradeLevel": 0,
+      "gradeLabel": "Kindergarten",
+      "difficulty": "Easy",
+      "question": "What letter does the word \"dog\" begin with?",
+      "answers": [
+        "B",
+        "D",
+        "G",
+        "T"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "ENGLISH-02",
+      "subject": "English",
+      "gradeLevel": 0,
+      "gradeLabel": "Kindergarten",
+      "difficulty": "Easy",
+      "question": "Which word rhymes with \"cat\"?",
+      "answers": [
+        "Hat",
+        "Dog",
+        "Sun",
+        "Pen"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "ENGLISH-03",
+      "subject": "English",
+      "gradeLevel": 1,
+      "gradeLabel": "Grade 1",
+      "difficulty": "Easy",
+      "question": "What is the plural form of \"book\"?",
+      "answers": [
+        "Bookes",
+        "Bookies",
+        "Books",
+        "Book's"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "ENGLISH-04",
+      "subject": "English",
+      "gradeLevel": 1,
+      "gradeLabel": "Grade 1",
+      "difficulty": "Easy",
+      "question": "What punctuation mark ends a question?",
+      "answers": [
+        "Period",
+        "Comma",
+        "Exclamation point",
+        "Question mark"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "ENGLISH-05",
+      "subject": "English",
+      "gradeLevel": 2,
+      "gradeLabel": "Grade 2",
+      "difficulty": "Easy",
+      "question": "Which word is a synonym for \"happy\"?",
+      "answers": [
+        "Angry",
+        "Joyful",
+        "Tired",
+        "Nervous"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "ENGLISH-06",
+      "subject": "English",
+      "gradeLevel": 2,
+      "gradeLabel": "Grade 2",
+      "difficulty": "Easy",
+      "question": "What is the subject of the sentence \"The dog barked loudly\"?",
+      "answers": [
+        "The dog",
+        "Barked",
+        "Loudly",
+        "Barked loudly"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "ENGLISH-07",
+      "subject": "English",
+      "gradeLevel": 3,
+      "gradeLabel": "Grade 3",
+      "difficulty": "Easy",
+      "question": "Which word is an adjective in \"The bright sun warmed the garden\"?",
+      "answers": [
+        "Sun",
+        "Warmed",
+        "Garden",
+        "Bright"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "ENGLISH-08",
+      "subject": "English",
+      "gradeLevel": 3,
+      "gradeLabel": "Grade 3",
+      "difficulty": "Easy",
+      "question": "What is the past tense of \"run\"?",
+      "answers": [
+        "Runned",
+        "Running",
+        "Ran",
+        "Runs"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "ENGLISH-09",
+      "subject": "English",
+      "gradeLevel": 4,
+      "gradeLabel": "Grade 4",
+      "difficulty": "Easy",
+      "question": "What literary device is used in \"as busy as a bee\"?",
+      "answers": [
+        "Simile",
+        "Metaphor",
+        "Hyperbole",
+        "Alliteration"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "ENGLISH-10",
+      "subject": "English",
+      "gradeLevel": 4,
+      "gradeLabel": "Grade 4",
+      "difficulty": "Easy",
+      "question": "What is the main idea of a paragraph?",
+      "answers": [
+        "The longest sentence",
+        "The central point or most important message",
+        "The final word",
+        "An unimportant supporting detail"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "ENGLISH-11",
+      "subject": "English",
+      "gradeLevel": 5,
+      "gradeLabel": "Grade 5",
+      "difficulty": "Medium",
+      "question": "What point of view uses words such as \"I,\" \"me,\" and \"my\"?",
+      "answers": [
+        "Second person",
+        "Third-person limited",
+        "First person",
+        "Third-person omniscient"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "ENGLISH-12",
+      "subject": "English",
+      "gradeLevel": 5,
+      "gradeLabel": "Grade 5",
+      "difficulty": "Medium",
+      "question": "What are context clues?",
+      "answers": [
+        "Page numbers in a book",
+        "The names of story characters",
+        "Words found only in a dictionary",
+        "Words and phrases that help explain an unfamiliar word"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "ENGLISH-13",
+      "subject": "English",
+      "gradeLevel": 6,
+      "gradeLabel": "Grade 6",
+      "difficulty": "Medium",
+      "question": "What literary device is used in \"The wind whispered through the trees\"?",
+      "answers": [
+        "Irony",
+        "Personification",
+        "Onomatopoeia",
+        "Foreshadowing"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "ENGLISH-14",
+      "subject": "English",
+      "gradeLevel": 6,
+      "gradeLabel": "Grade 6",
+      "difficulty": "Medium",
+      "question": "What is the difference between a fact and an opinion?",
+      "answers": [
+        "A fact can be verified, while an opinion expresses a belief or judgment.",
+        "Facts are always longer than opinions.",
+        "Opinions are always supported by scientific evidence.",
+        "Facts are personal preferences, while opinions are measurable."
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "ENGLISH-15",
+      "subject": "English",
+      "gradeLevel": 7,
+      "gradeLabel": "Grade 7",
+      "difficulty": "Medium",
+      "question": "What theme is suggested by a character who succeeds after many failures?",
+      "answers": [
+        "Failure always leads to defeat.",
+        "Success requires no effort.",
+        "Perseverance can lead to success.",
+        "Taking risks is always harmful."
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "ENGLISH-16",
+      "subject": "English",
+      "gradeLevel": 7,
+      "gradeLabel": "Grade 7",
+      "difficulty": "Medium",
+      "question": "Where should a comma be placed in \"Although it rained we went hiking\"?",
+      "answers": [
+        "After \"we\"",
+        "After \"went\"",
+        "After \"Although\"",
+        "After \"rained\""
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "ENGLISH-17",
+      "subject": "English",
+      "gradeLevel": 8,
+      "gradeLabel": "Grade 8",
+      "difficulty": "Medium",
+      "question": "What is situational irony?",
+      "answers": [
+        "When an actual outcome is significantly different from what is expected",
+        "When a writer repeats consonant sounds",
+        "When two characters have a conversation",
+        "When a narrator describes a setting"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "ENGLISH-18",
+      "subject": "English",
+      "gradeLevel": 8,
+      "gradeLabel": "Grade 8",
+      "difficulty": "Medium",
+      "question": "Which evidence would best support an argument for later school start times?",
+      "answers": [
+        "A student's favorite school lunch",
+        "The number of classrooms in a building",
+        "Research showing improved student sleep and well-being",
+        "A list of school mascot names"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "ENGLISH-19",
+      "subject": "English",
+      "gradeLevel": 9,
+      "gradeLabel": "Grade 9",
+      "difficulty": "Hard",
+      "question": "What is a soliloquy in drama?",
+      "answers": [
+        "A conversation between several characters",
+        "A speech in which a character expresses private thoughts aloud",
+        "A poem with exactly fourteen lines",
+        "A description of the stage scenery"
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "ENGLISH-20",
+      "subject": "English",
+      "gradeLevel": 9,
+      "gradeLabel": "Grade 9",
+      "difficulty": "Hard",
+      "question": "What does ethos mean in persuasive writing?",
+      "answers": [
+        "An appeal to emotion",
+        "An appeal based on humor",
+        "An appeal to numerical data alone",
+        "An appeal based on credibility or authority"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "ENGLISH-21",
+      "subject": "English",
+      "gradeLevel": 10,
+      "gradeLabel": "Grade 10",
+      "difficulty": "Hard",
+      "question": "What makes a strong thesis statement?",
+      "answers": [
+        "A specific, defensible claim that can be supported with evidence",
+        "An unrelated fact about the author's life",
+        "A broad statement without a clear position",
+        "A question without an argument"
+      ],
+      "correctAnswerIndex": 0
+    },
+    {
+      "id": "ENGLISH-22",
+      "subject": "English",
+      "gradeLevel": 10,
+      "gradeLabel": "Grade 10",
+      "difficulty": "Hard",
+      "question": "What grammatical technique is used in \"She enjoys reading, writing, and swimming\"?",
+      "answers": [
+        "Passive voice",
+        "Sentence fragment",
+        "Parallel structure",
+        "Subject-verb disagreement"
+      ],
+      "correctAnswerIndex": 2
+    },
+    {
+      "id": "ENGLISH-23",
+      "subject": "English",
+      "gradeLevel": 11,
+      "gradeLabel": "Grade 11",
+      "difficulty": "Hard",
+      "question": "What is dramatic irony?",
+      "answers": [
+        "When the main character tells a joke",
+        "When every character knows exactly what will happen",
+        "When a story ends without a conclusion",
+        "When the audience knows something important that a character does not"
+      ],
+      "correctAnswerIndex": 3
+    },
+    {
+      "id": "ENGLISH-24",
+      "subject": "English",
+      "gradeLevel": 12,
+      "gradeLabel": "Grade 12",
+      "difficulty": "Hard",
+      "question": "What effect does the personification \"The city devoured the forest\" create?",
+      "answers": [
+        "It suggests the forest is growing larger.",
+        "It portrays urban expansion as powerful and destructive.",
+        "It explains the scientific process of photosynthesis.",
+        "It describes a peaceful relationship between cities and nature."
+      ],
+      "correctAnswerIndex": 1
+    },
+    {
+      "id": "ENGLISH-25",
+      "subject": "English",
+      "gradeLevel": 12,
+      "gradeLabel": "Grade 12",
+      "difficulty": "Hard",
+      "question": "How does an unreliable narrator affect a literary work?",
+      "answers": [
+        "Readers must question the narrator's accuracy or bias and examine other clues.",
+        "Readers can assume every statement is objectively true.",
+        "The narrator cannot be an important character.",
+        "The story must be written in the third person."
+      ],
+      "correctAnswerIndex": 0
+    }
+  ]
+}
