@@ -27,7 +27,7 @@ public class PlayerLook : MonoBehaviour
 
     private void Update()
     {
-        if (questionUI != null && questionUI.IsOpen)
+        if (GameManager.IsGameplayBlocked || (questionUI != null && questionUI.IsOpen))
             return;
 
         HandleLook();

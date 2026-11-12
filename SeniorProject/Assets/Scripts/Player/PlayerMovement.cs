@@ -31,7 +31,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        if (questionUI != null && questionUI.IsOpen)
+        if (GameManager.IsGameplayBlocked || (questionUI != null && questionUI.IsOpen))
             return;
 
         HandleMovement();
