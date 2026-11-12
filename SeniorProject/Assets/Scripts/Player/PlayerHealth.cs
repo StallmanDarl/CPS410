@@ -7,6 +7,8 @@ public class PlayerHealth : MonoBehaviour
     [Header("Health")]
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float respawnDelay = 1f;
+    [Tooltip("If on, dying shows the Game Over screen. If off, the player respawns at the start.")]
+    [SerializeField] private bool gameOverOnDeath = true;
     [SerializeField] private TMP_Text healthText;
     [SerializeField] private DamageOverlayUI damageOverlay;
 
@@ -47,7 +49,12 @@ public class PlayerHealth : MonoBehaviour
         }
 
         if (IsDead)
-            StartCoroutine(RespawnPlayer());
+        {
+            if (gameOverOnDeath && GameManager.Instance != null)
+                GameManager.Instance.Lose();
+            else
+                StartCoroutine(RespawnPlayer());
+        }
     }
 
     public void Heal(float amount)

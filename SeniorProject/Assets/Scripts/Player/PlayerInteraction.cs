@@ -34,7 +34,7 @@ public class PlayerInteraction : MonoBehaviour
 
     private void Update()
     {
-        if (questionUI != null && questionUI.IsOpen)
+        if (GameManager.IsGameplayBlocked || (questionUI != null && questionUI.IsOpen))
         {
             currentInteractable = null;
             currentInteractableBehaviour = null;

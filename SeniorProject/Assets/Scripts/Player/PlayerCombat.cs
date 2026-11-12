@@ -20,7 +20,7 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
-        if (questionUI != null && questionUI.IsOpen)
+        if (GameManager.IsGameplayBlocked || (questionUI != null && questionUI.IsOpen))
             return;
 
         if (!inputHandler.AttackPressed)
