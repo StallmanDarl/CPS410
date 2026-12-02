@@ -150,7 +150,9 @@ PlayerSettings:
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
   bundleVersion: 0.1.0
-  preloadedAssets: []
+  preloadedAssets:
+  - {fileID: 11400000, guid: 771c23b5d38bf2e4889c8e9cbfe288c3, type: 2}
+  - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   xboxOneDisableKinectGpuReservation: 1
@@ -951,11 +953,11 @@ PlayerSettings:
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
   enableDirectStorage: 0
-  cloudProjectId: b4a8cb34-4a0d-4d82-964b-925f8c0f47bb
+  cloudProjectId: 7c1fbfb7-70ba-4865-b65b-dda9db29e39a
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
   projectName: SeniorProject
-  organizationId: stallmandarl
+  organizationId: steven_jones_thicc
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}
