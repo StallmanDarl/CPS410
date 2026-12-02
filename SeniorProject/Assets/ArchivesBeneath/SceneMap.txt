@@ -1,0 +1,172 @@
+THE ARCHIVES BENEATH - generated scene map
+Units: metres. Level 0 y=0 | Level -2 y=-12 | Level -3 y=-24 | Level -1 dungeons at (150+, -40, 0), 90 m apart.
+Hotkeys in play mode: 1 Surface, 2 Synthesis, 3 Math, 4 Science, 5 History, 6 English, 7 Forgotten Archives, 8 Vault, 9 Puzzle dungeon.
+
+== ROOMS (56) ==
+SYN                                Hub                L0   None         (0.0, 4.0, 0.0)
+COR_MATH                           Corridor           L0   Mathematics  (0.0, 3.3, 18.5)
+COR_SCI                            Corridor           L0   Science      (18.5, 3.3, 0.0)
+COR_HIST                           Corridor           L0   History      (0.0, 3.3, -18.5)
+COR_ENG                            Corridor           L0   English      (-18.5, 3.3, 0.0)
+MATH                               SubjectRoom        L0   Mathematics  (0.0, 3.5, 34.0)
+MATH_RESTRICTED                    RestrictedArchive  L0   Mathematics  (0.0, 3.3, 45.5)
+SCI                                SubjectRoom        L0   Science      (34.0, 3.5, 0.0)
+SCI_RESTRICTED                     RestrictedArchive  L0   Science      (45.5, 3.3, 0.0)
+HIST                               SubjectRoom        L0   History      (0.0, 3.5, -34.0)
+HIST_RESTRICTED                    RestrictedArchive  L0   History      (0.0, 3.3, -45.5)
+ENG                                SubjectRoom        L0   English      (-34.0, 3.5, 0.0)
+ENG_RESTRICTED                     RestrictedArchive  L0   English      (-45.5, 3.3, 0.0)
+SURFACE                            Surface            L1   None         (-23.3, 10.0, -23.3)
+DUN_PUZZLE_A                       DungeonChamber     L-1  None         (159.5, -35.5, 28.5)
+DUN_PUZZLE_A_0_Entrance            DungeonChamber     L-1  None         (150.0, -36.8, 0.0)
+DUN_PUZZLE_A_1_Puzzle0             DungeonChamber     L-1  None         (150.0, -36.8, 18.0)
+DUN_PUZZLE_A_2_Puzzle1             DungeonChamber     L-1  None         (169.0, -36.8, 18.0)
+DUN_PUZZLE_A_3_Puzzle2             DungeonChamber     L-1  None         (169.0, -36.8, 37.0)
+DUN_PUZZLE_A_4_Puzzle3             DungeonChamber     L-1  None         (151.0, -36.8, 37.0)
+DUN_PUZZLE_A_5_Final               DungeonChamber     L-1  None         (151.0, -36.8, 56.0)
+DUN_PUZZLE_A_6_Side                DungeonChamber     L-1  None         (134.0, -36.8, 18.0)
+DUN_PUZZLE_A_7_Side                DungeonChamber     L-1  None         (185.0, -36.8, 37.0)
+DUN_OBSTACLE_A                     DungeonChamber     L-1  None         (233.0, -35.5, 43.0)
+DUN_OBSTACLE_A_0_Entrance          DungeonChamber     L-1  None         (240.0, -36.8, 0.0)
+DUN_OBSTACLE_A_1_PitA              DungeonChamber     L-1  None         (240.0, -36.8, 20.0)
+DUN_OBSTACLE_A_2_PitB              DungeonChamber     L-1  None         (240.0, -36.8, 42.0)
+DUN_OBSTACLE_A_3_PitC              DungeonChamber     L-1  None         (240.0, -36.8, 64.0)
+DUN_OBSTACLE_A_4_Final             DungeonChamber     L-1  None         (240.0, -36.8, 85.0)
+DUN_OBSTACLE_A_5_Side              DungeonChamber     L-1  None         (222.0, -36.8, 20.0)
+DUN_COMBAT_A                       DungeonChamber     L-1  None         (323.0, -35.5, 44.0)
+DUN_COMBAT_A_0_Entrance            DungeonChamber     L-1  None         (330.0, -36.8, 0.0)
+DUN_COMBAT_A_1_Combat              DungeonChamber     L-1  None         (330.0, -36.5, 20.0)
+DUN_COMBAT_A_2_Combat              DungeonChamber     L-1  None         (330.0, -36.5, 42.0)
+DUN_COMBAT_A_3_Elite               DungeonChamber     L-1  None         (330.0, -35.5, 66.0)
+DUN_COMBAT_A_4_Final               DungeonChamber     L-1  None         (330.0, -36.8, 88.0)
+DUN_COMBAT_A_5_Flank               DungeonChamber     L-1  None         (311.0, -36.8, 20.0)
+DUN_COMBAT_A_6_Flank               DungeonChamber     L-1  None         (311.0, -36.8, 42.0)
+DUN_MIXED_A                        DungeonChamber     L-1  None         (429.5, -35.5, 40.0)
+DUN_MIXED_A_0_Entrance             DungeonChamber     L-1  None         (420.0, -36.8, 0.0)
+DUN_MIXED_A_1_Puzzle0              DungeonChamber     L-1  None         (420.0, -36.8, 18.0)
+DUN_MIXED_A_2_PitB                 DungeonChamber     L-1  None         (420.0, -36.8, 38.0)
+DUN_MIXED_A_3_Combat               DungeonChamber     L-1  None         (420.0, -36.5, 60.0)
+DUN_MIXED_A_4_Question             DungeonChamber     L-1  None         (440.0, -36.8, 60.0)
+DUN_MIXED_A_5_Final                DungeonChamber     L-1  None         (440.0, -36.8, 79.0)
+FORGOTTEN_CENTER                   ForgottenArchive   L-2  None         (31.8, -8.0, 31.8)
+FORGOTTEN_WEST                     ForgottenArchive   L-2  None         (17.7, -8.8, 46.0)
+FORGOTTEN_EAST                     ForgottenArchive   L-2  None         (46.0, -8.8, 17.7)
+FORGOTTEN_NW                       ForgottenArchive   L-2  None         (29.0, -8.8, 57.3)
+FORGOTTEN_NE                       ForgottenArchive   L-2  None         (57.3, -8.8, 29.0)
+VAULT_CENTER                       VaultChamber       L-3  None         (65.1, -19.0, 65.1)
+VAULT_TRIAL_MATH                   VaultChamber       L-3  Mathematics  (48.1, -20.0, 82.0)
+VAULT_TRIAL_SCI                    VaultChamber       L-3  Science      (82.0, -20.0, 48.1)
+VAULT_TRIAL_HIST                   VaultChamber       L-3  History      (60.8, -20.0, 94.8)
+VAULT_TRIAL_ENG                    VaultChamber       L-3  English      (94.8, -20.0, 60.8)
+VAULT_GUARDIAN_ARENA               VaultChamber       L-3  None         (86.3, -18.0, 86.3)
+
+== CONNECTIONS (72) ==
+SYN__COR_MATH                                  OpenArch             SYN -> COR_MATH [Mathematics]
+SYN__COR_SCI                                   OpenArch             SYN -> COR_SCI [Science]
+SYN__COR_HIST                                  OpenArch             SYN -> COR_HIST [History]
+SYN__COR_ENG                                   OpenArch             SYN -> COR_ENG [English]
+COR_MATH__MATH                                 OpenArch             COR_MATH -> MATH [Mathematics]
+MATH_DUNGEON_1                                 DungeonPortal        MATH -> (runtime: DungeonManager) [Mathematics]
+MATH_DUNGEON_2                                 DungeonPortal        MATH -> (runtime: DungeonManager) [Mathematics]
+MATH_DUNGEON_3                                 DungeonPortal        MATH -> (runtime: DungeonManager) [Mathematics]
+MATH_DUNGEON_4                                 DungeonPortal        MATH -> (runtime: DungeonManager) [Mathematics]
+MATH__MATH_RESTRICTED                          KnowledgeDoor        MATH -> MATH_RESTRICTED [Mathematics]
+COR_SCI__SCI                                   OpenArch             COR_SCI -> SCI [Science]
+SCI_DUNGEON_1                                  DungeonPortal        SCI -> (runtime: DungeonManager) [Science]
+SCI_DUNGEON_2                                  DungeonPortal        SCI -> (runtime: DungeonManager) [Science]
+SCI_DUNGEON_3                                  DungeonPortal        SCI -> (runtime: DungeonManager) [Science]
+SCI_DUNGEON_4                                  DungeonPortal        SCI -> (runtime: DungeonManager) [Science]
+SCI__SCI_RESTRICTED                            KeyDoor              SCI -> SCI_RESTRICTED [Science]
+COR_HIST__HIST                                 OpenArch             COR_HIST -> HIST [History]
+HIST_DUNGEON_1                                 DungeonPortal        HIST -> (runtime: DungeonManager) [History]
+HIST_DUNGEON_2                                 DungeonPortal        HIST -> (runtime: DungeonManager) [History]
+HIST_DUNGEON_3                                 DungeonPortal        HIST -> (runtime: DungeonManager) [History]
+HIST_DUNGEON_4                                 DungeonPortal        HIST -> (runtime: DungeonManager) [History]
+HIST__HIST_RESTRICTED                          KeyAndKnowledgeDoor  HIST -> HIST_RESTRICTED [History]
+COR_ENG__ENG                                   OpenArch             COR_ENG -> ENG [English]
+ENG_DUNGEON_1                                  DungeonPortal        ENG -> (runtime: DungeonManager) [English]
+ENG_DUNGEON_2                                  DungeonPortal        ENG -> (runtime: DungeonManager) [English]
+ENG_DUNGEON_3                                  DungeonPortal        ENG -> (runtime: DungeonManager) [English]
+ENG_DUNGEON_4                                  DungeonPortal        ENG -> (runtime: DungeonManager) [English]
+ENG__ENG_RESTRICTED                            KnowledgeDoor        ENG -> ENG_RESTRICTED [English]
+SURFACE__SYN                                   OpenArch             SURFACE -> SYN 
+DUN_PUZZLE_A_0_Entrance__DUN_PUZZLE_A_1_Puzzle0 OpenArch             DUN_PUZZLE_A_0_Entrance -> DUN_PUZZLE_A_1_Puzzle0 
+DUN_PUZZLE_A_1_Puzzle0__DUN_PUZZLE_A_2_Puzzle1 OpenArch             DUN_PUZZLE_A_1_Puzzle0 -> DUN_PUZZLE_A_2_Puzzle1 
+DUN_PUZZLE_A_2_Puzzle1__DUN_PUZZLE_A_3_Puzzle2 OpenArch             DUN_PUZZLE_A_2_Puzzle1 -> DUN_PUZZLE_A_3_Puzzle2 
+DUN_PUZZLE_A_3_Puzzle2__DUN_PUZZLE_A_4_Puzzle3 OpenArch             DUN_PUZZLE_A_3_Puzzle2 -> DUN_PUZZLE_A_4_Puzzle3 
+DUN_PUZZLE_A_4_Puzzle3__DUN_PUZZLE_A_5_Final   OpenArch             DUN_PUZZLE_A_4_Puzzle3 -> DUN_PUZZLE_A_5_Final 
+DUN_PUZZLE_A_1_Puzzle0__DUN_PUZZLE_A_6_Side    OpenArch             DUN_PUZZLE_A_1_Puzzle0 -> DUN_PUZZLE_A_6_Side 
+DUN_PUZZLE_A_3_Puzzle2__DUN_PUZZLE_A_7_Side    OpenArch             DUN_PUZZLE_A_3_Puzzle2 -> DUN_PUZZLE_A_7_Side 
+DUN_PUZZLE_A_RETURN_ENTRANCE                   DungeonReturn        DUN_PUZZLE_A_0_Entrance -> (runtime: DungeonManager) 
+DUN_PUZZLE_A_EXIT                              DungeonReturn        DUN_PUZZLE_A_5_Final -> (runtime: DungeonManager) 
+DUN_OBSTACLE_A_0_Entrance__DUN_OBSTACLE_A_1_PitA OpenArch             DUN_OBSTACLE_A_0_Entrance -> DUN_OBSTACLE_A_1_PitA 
+DUN_OBSTACLE_A_1_PitA__DUN_OBSTACLE_A_2_PitB   OpenArch             DUN_OBSTACLE_A_1_PitA -> DUN_OBSTACLE_A_2_PitB 
+DUN_OBSTACLE_A_2_PitB__DUN_OBSTACLE_A_3_PitC   OpenArch             DUN_OBSTACLE_A_2_PitB -> DUN_OBSTACLE_A_3_PitC 
+DUN_OBSTACLE_A_3_PitC__DUN_OBSTACLE_A_4_Final  OpenArch             DUN_OBSTACLE_A_3_PitC -> DUN_OBSTACLE_A_4_Final 
+DUN_OBSTACLE_A_1_PitA__DUN_OBSTACLE_A_5_Side   OpenArch             DUN_OBSTACLE_A_1_PitA -> DUN_OBSTACLE_A_5_Side 
+DUN_OBSTACLE_A_RETURN_ENTRANCE                 DungeonReturn        DUN_OBSTACLE_A_0_Entrance -> (runtime: DungeonManager) 
+DUN_OBSTACLE_A_EXIT                            DungeonReturn        DUN_OBSTACLE_A_4_Final -> (runtime: DungeonManager) 
+DUN_COMBAT_A_0_Entrance__DUN_COMBAT_A_1_Combat OpenArch             DUN_COMBAT_A_0_Entrance -> DUN_COMBAT_A_1_Combat 
+DUN_COMBAT_A_1_Combat__DUN_COMBAT_A_2_Combat   OpenArch             DUN_COMBAT_A_1_Combat -> DUN_COMBAT_A_2_Combat 
+DUN_COMBAT_A_2_Combat__DUN_COMBAT_A_3_Elite    OpenArch             DUN_COMBAT_A_2_Combat -> DUN_COMBAT_A_3_Elite 
+DUN_COMBAT_A_3_Elite__DUN_COMBAT_A_4_Final     OpenArch             DUN_COMBAT_A_3_Elite -> DUN_COMBAT_A_4_Final 
+DUN_COMBAT_A_1_Combat__DUN_COMBAT_A_5_Flank    OpenArch             DUN_COMBAT_A_1_Combat -> DUN_COMBAT_A_5_Flank 
+DUN_COMBAT_A_2_Combat__DUN_COMBAT_A_6_Flank    OpenArch             DUN_COMBAT_A_2_Combat -> DUN_COMBAT_A_6_Flank 
+DUN_COMBAT_A_5_Flank__DUN_COMBAT_A_6_Flank     OpenArch             DUN_COMBAT_A_5_Flank -> DUN_COMBAT_A_6_Flank 
+DUN_COMBAT_A_RETURN_ENTRANCE                   DungeonReturn        DUN_COMBAT_A_0_Entrance -> (runtime: DungeonManager) 
+DUN_COMBAT_A_EXIT                              DungeonReturn        DUN_COMBAT_A_4_Final -> (runtime: DungeonManager) 
+DUN_MIXED_A_0_Entrance__DUN_MIXED_A_1_Puzzle0  OpenArch             DUN_MIXED_A_0_Entrance -> DUN_MIXED_A_1_Puzzle0 
+DUN_MIXED_A_1_Puzzle0__DUN_MIXED_A_2_PitB      OpenArch             DUN_MIXED_A_1_Puzzle0 -> DUN_MIXED_A_2_PitB 
+DUN_MIXED_A_2_PitB__DUN_MIXED_A_3_Combat       OpenArch             DUN_MIXED_A_2_PitB -> DUN_MIXED_A_3_Combat 
+DUN_MIXED_A_3_Combat__DUN_MIXED_A_4_Question   OpenArch             DUN_MIXED_A_3_Combat -> DUN_MIXED_A_4_Question 
+DUN_MIXED_A_4_Question__DUN_MIXED_A_5_Final    OpenArch             DUN_MIXED_A_4_Question -> DUN_MIXED_A_5_Final 
+DUN_MIXED_A_RETURN_ENTRANCE                    DungeonReturn        DUN_MIXED_A_0_Entrance -> (runtime: DungeonManager) 
+DUN_MIXED_A_EXIT                               DungeonReturn        DUN_MIXED_A_5_Final -> (runtime: DungeonManager) 
+FORGOTTEN_CENTER__FORGOTTEN_WEST               KnowledgeDoor        FORGOTTEN_CENTER -> FORGOTTEN_WEST 
+FORGOTTEN_CENTER__FORGOTTEN_EAST               KeyDoor              FORGOTTEN_CENTER -> FORGOTTEN_EAST 
+FORGOTTEN_WEST__FORGOTTEN_NW                   KnowledgeDoor        FORGOTTEN_WEST -> FORGOTTEN_NW 
+FORGOTTEN_EAST__FORGOTTEN_NE                   KnowledgeDoor        FORGOTTEN_EAST -> FORGOTTEN_NE 
+SYN__FORGOTTEN_CENTER                          SealedStairwell      SYN -> FORGOTTEN_CENTER 
+VAULT_CENTER__VAULT_TRIAL_MATH                 KnowledgeDoor        VAULT_CENTER -> VAULT_TRIAL_MATH 
+VAULT_CENTER__VAULT_TRIAL_SCI                  KnowledgeDoor        VAULT_CENTER -> VAULT_TRIAL_SCI 
+VAULT_TRIAL_MATH__VAULT_TRIAL_HIST             KnowledgeDoor        VAULT_TRIAL_MATH -> VAULT_TRIAL_HIST 
+VAULT_TRIAL_SCI__VAULT_TRIAL_ENG               KnowledgeDoor        VAULT_TRIAL_SCI -> VAULT_TRIAL_ENG 
+VAULT_CENTER__VAULT_GUARDIAN_ARENA             KeyAndKnowledgeDoor  VAULT_CENTER -> VAULT_GUARDIAN_ARENA 
+FORGOTTEN_CENTER__VAULT_CENTER                 SealedStairwell      FORGOTTEN_CENTER -> VAULT_CENTER 
+
+== PREFABS (34) in Assets/ArchivesBeneath/Prefabs ==
+  Pillar
+  Wall_Unit
+  Archway
+  FloorTile_5x5
+  StairModule
+  Carving_Mathematics
+  Carving_Science
+  Carving_History
+  Carving_English
+  Pedestal
+  StoneTablet
+  Bookshelf
+  BookshelfDamaged
+  Desk
+  CrystalLamp
+  CrystalCluster
+  Banner
+  Statue
+  Scrolls
+  FallenPillar
+  TabletBroken
+  MossPatch
+  HangingRoots
+  Plants
+  MagicOrb
+  StoryProp
+  DungeonPortal
+  Corridor_Pillared
+  Corridor_Alcove
+  Door_OpenArch
+  Door_KeyLocked
+  Door_Knowledge
+  Door_KeyAndKnowledge
+  Door_SealedStair
+  Dungeons/: DUN_PUZZLE_A, DUN_OBSTACLE_A, DUN_COMBAT_A, DUN_MIXED_A
