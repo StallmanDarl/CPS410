@@ -857,6 +857,7 @@ MonoBehaviour:
   attackDamage: 10
   attackRange: 2
   attackCooldown: 1.5
+  QuestionHandler: {fileID: 0}
 --- !u!114 &410679729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1836,7 +1837,7 @@ MonoBehaviour:
   ButtonB: {fileID: 2030748581}
   ButtonC: {fileID: 290596154}
   ButtonD: {fileID: 271266011}
-  QuestionText: {fileID: 0}
+  QuestionText: {fileID: 383339237}
   ResultText: {fileID: 0}
 --- !u!1 &1139292945
 GameObject:
