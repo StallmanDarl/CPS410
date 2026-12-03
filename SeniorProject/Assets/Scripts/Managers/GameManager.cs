@@ -1,7 +1,10 @@
 using System;
-using UnityEngine;
+using System.Collections;
 using TMPro;
+using Unity.Netcode;
+using UnityEngine;
 using UnityEngine.SceneManagement;
+using static System.Net.Mime.MediaTypeNames;
 
 public enum GameState
 {
@@ -11,14 +14,7 @@ public enum GameState
     Lost
 }
 
-/// <summary>
-/// Central game state for The Archives Beneath.
-/// API used by other scripts (QuestionPedestal, EnemyHealth):
-///   - GameManager.Instance
-///   - Knowledge (read)
-///   - AddKnowledge(int amount)
-/// </summary>
-public class GameManager : MonoBehaviour
+public class GameManager : NetworkBehaviour
 {
     public static GameManager Instance { get; private set; }
 
@@ -39,28 +35,30 @@ public class GameManager : MonoBehaviour
     [Header("Options")]
     [SerializeField] private bool persistAcrossScenes = false;
 
-    /// <summary>Total accumulated Knowledge. Used for target-grade selection and rewards.</summary>
-    public int Knowledge { get; private set; }
+    private NetworkVariable<int> knowledge = new NetworkVariable<int>(
+        0,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
-    /// <summary>Raised whenever Knowledge changes. Argument is the new total.</summary>
+    private NetworkVariable<GameState> gameState = new NetworkVariable<GameState>(
+        GameState.Playing,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    public int Knowledge => knowledge.Value;
+    public int KnowledgeToWin => knowledgeToWin;
+    public GameState State => gameState.Value;
+
     public event Action<int> OnKnowledgeChanged;
-
-    /// <summary>Current game state (Playing, Paused, Won, Lost).</summary>
-    public GameState State { get; private set; } = GameState.Playing;
-
-    /// <summary>Raised whenever the game state changes. Argument is the new state.</summary>
     public event Action<GameState> OnStateChanged;
 
-    /// <summary>Knowledge needed to win (0 = no win by Knowledge).</summary>
-    public int KnowledgeToWin => knowledgeToWin;
-
-    /// <summary>True while the game is paused or finished. Gameplay scripts should stop reacting to input.</summary>
     public static bool IsGameplayBlocked =>
         Instance != null && Instance.State != GameState.Playing;
 
     private void Awake()
     {
-        // Singleton: keep the first instance, destroy duplicates.
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -68,22 +66,53 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
-        State = GameState.Playing;
         Time.timeScale = 1f;
 
         if (persistAcrossScenes)
         {
-            // DontDestroyOnLoad only works on root objects.
             if (transform.parent != null) transform.SetParent(null);
             DontDestroyOnLoad(gameObject);
         }
 
-        Knowledge = saveProgress ? PlayerPrefs.GetInt(saveKey, startingKnowledge) : startingKnowledge;
-        UpdateKnowledgeUI();
-
-        // Pause / Win / Game Over screens. Added automatically so no scene setup is needed.
         if (FindAnyObjectByType<GameScreensUI>() == null)
             gameObject.AddComponent<GameScreensUI>();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+
+        if (IsServer)
+        {
+            knowledge.Value = saveProgress
+                ? PlayerPrefs.GetInt(saveKey, startingKnowledge)
+                : startingKnowledge;
+            gameState.Value = GameState.Playing;
+        }
+
+        knowledge.OnValueChanged += HandleKnowledgeChanged;
+        gameState.OnValueChanged += HandleGameStateChanged;
+
+        UpdateKnowledgeUI(knowledge.Value);
+        ApplyLocalStateVisuals(gameState.Value);
+
+        if (IsServer && NetworkManager.Singleton != null && NetworkManager.Singleton.SceneManager != null)
+        {
+            NetworkManager.Singleton.SceneManager.OnLoadComplete += HandleSceneLoadComplete;
+        }
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        knowledge.OnValueChanged -= HandleKnowledgeChanged;
+        gameState.OnValueChanged -= HandleGameStateChanged;
+
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.SceneManager != null)
+        {
+            NetworkManager.Singleton.SceneManager.OnLoadComplete -= HandleSceneLoadComplete;
+        }
+
+        base.OnNetworkDespawn();
     }
 
     private void OnDestroy()
@@ -95,67 +124,132 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    /// <summary>Adds Knowledge (correct answers, enemy kills). Zero or negative amounts are ignored.</summary>
+    private void HandleSceneLoadComplete(ulong clientId, string sceneName, LoadSceneMode loadSceneMode)
+    {
+        if (!IsServer) return;
+        StartCoroutine(EnablePlayerAfterSpawn(clientId));
+    }
+
+    private IEnumerator EnablePlayerAfterSpawn(ulong clientId)
+    {
+        yield return null;
+
+        if (NetworkManager.Singleton != null &&
+            NetworkManager.Singleton.ConnectedClients.TryGetValue(clientId, out var client) &&
+            client.PlayerObject != null)
+        {
+            PlayerStateController controller = client.PlayerObject.GetComponent<PlayerStateController>();
+            if (controller != null)
+            {
+                EnableGameplayClientRpc(RpcTarget.Single(clientId, RpcTargetUse.Temp));
+            }
+        }
+    }
+
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void EnableGameplayClientRpc(RpcParams rpcParams = default)
+    {
+        PlayerStateController.GameHasStarted = true;
+
+        var localPlayer = NetworkManager.Singleton != null
+            ? NetworkManager.Singleton.SpawnManager.GetLocalPlayerObject()
+            : null;
+
+        if (localPlayer != null)
+        {
+            PlayerStateController controller = localPlayer.GetComponent<PlayerStateController>();
+            if (controller != null)
+            {
+                controller.EnableGameplay();
+            }
+        }
+    }
+
     public void AddKnowledge(int amount)
     {
-        if (amount <= 0)
+        if (!IsServer || amount <= 0)
             return;
 
-        // Guard against int overflow.
-        Knowledge = (int)Math.Min((long)Knowledge + amount, int.MaxValue);
-        NotifyChanged();
+        knowledge.Value = (int)Math.Min((long)knowledge.Value + amount, int.MaxValue);
 
-        if (saveProgress) Save();
+        if (saveProgress)
+            Save();
 
-        if (knowledgeToWin > 0 && Knowledge >= knowledgeToWin)
+        if (knowledgeToWin > 0 && knowledge.Value >= knowledgeToWin)
             Win();
     }
 
-    // ---------- Game state ----------
-
-    /// <summary>Pauses the game (only while playing).</summary>
     public void Pause()
     {
-        if (State == GameState.Playing)
-            SetState(GameState.Paused);
+        if (!IsServer)
+        {
+            RequestSetStateServerRpc(GameState.Paused);
+            return;
+        }
+
+        if (gameState.Value == GameState.Playing)
+            gameState.Value = GameState.Paused;
     }
 
-    /// <summary>Resumes the game (only while paused).</summary>
     public void Resume()
     {
-        if (State == GameState.Paused)
-            SetState(GameState.Playing);
+        if (!IsServer)
+        {
+            RequestSetStateServerRpc(GameState.Playing);
+            return;
+        }
+
+        if (gameState.Value == GameState.Paused)
+            gameState.Value = GameState.Playing;
     }
 
     public void TogglePause()
     {
-        if (State == GameState.Playing) Pause();
-        else if (State == GameState.Paused) Resume();
+        if (gameState.Value == GameState.Playing) Pause();
+        else if (gameState.Value == GameState.Paused) Resume();
     }
 
-    /// <summary>Ends the game with a win.</summary>
     public void Win()
     {
-        if (State == GameState.Playing)
-            SetState(GameState.Won);
+        if (!IsServer) return;
+
+        if (gameState.Value == GameState.Playing)
+            gameState.Value = GameState.Won;
     }
 
-    /// <summary>Ends the game with a loss (e.g., player died).</summary>
     public void Lose()
     {
-        if (State == GameState.Playing)
-            SetState(GameState.Lost);
+        if (!IsServer) return;
+
+        if (gameState.Value == GameState.Playing)
+            gameState.Value = GameState.Lost;
     }
 
-    /// <summary>Reloads the current scene and starts a fresh run.</summary>
+    [Rpc(SendTo.Server)]
+    private void RequestSetStateServerRpc(GameState requestedState)
+    {
+        if (requestedState == GameState.Paused && gameState.Value == GameState.Playing)
+            gameState.Value = GameState.Paused;
+        else if (requestedState == GameState.Playing && gameState.Value == GameState.Paused)
+            gameState.Value = GameState.Playing;
+    }
+
     public void Restart()
     {
-        State = GameState.Playing;
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        if (IsServer && NetworkManager.Singleton != null && NetworkManager.Singleton.SceneManager != null)
+        {
+            gameState.Value = GameState.Playing;
+            NetworkManager.Singleton.SceneManager.LoadScene(
+                SceneManager.GetActiveScene().name,
+                LoadSceneMode.Single
+            );
+        }
+        else if (!NetworkManager.Singleton.IsListening)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
     }
 
-    /// <summary>Quits the application (stops Play mode in the editor).</summary>
     public void QuitGame()
     {
 #if UNITY_EDITOR
@@ -165,14 +259,37 @@ public class GameManager : MonoBehaviour
 #endif
     }
 
-    private void SetState(GameState newState)
+    public void ResetProgress()
     {
-        if (State == newState) return;
+        if (!IsServer) return;
 
-        State = newState;
-        Time.timeScale = newState == GameState.Playing ? 1f : 0f;
+        knowledge.Value = startingKnowledge;
 
-        if (newState == GameState.Playing)
+        if (saveProgress)
+        {
+            PlayerPrefs.DeleteKey(saveKey);
+            PlayerPrefs.Save();
+        }
+    }
+
+    private void HandleKnowledgeChanged(int oldVal, int newVal)
+    {
+        UpdateKnowledgeUI(newVal);
+        OnKnowledgeChanged?.Invoke(newVal);
+    }
+
+    private void HandleGameStateChanged(GameState oldState, GameState newState)
+    {
+        ApplyLocalStateVisuals(newState);
+        OnStateChanged?.Invoke(newState);
+    }
+
+    private void ApplyLocalStateVisuals(GameState state)
+    {
+        // Keep Time.timeScale at 1f in multiplayer so network updates and coroutines continue cleanly
+        Time.timeScale = 1f;
+
+        if (state == GameState.Playing)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -182,38 +299,17 @@ public class GameManager : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
-
-        OnStateChanged?.Invoke(newState);
     }
 
-    /// <summary>Resets Knowledge to the starting value (testing / new game).</summary>
-    public void ResetProgress()
-    {
-        Knowledge = startingKnowledge;
-        NotifyChanged();
-
-        if (saveProgress)
-        {
-            PlayerPrefs.DeleteKey(saveKey);
-            PlayerPrefs.Save();
-        }
-    }
-
-    private void NotifyChanged()
-    {
-        UpdateKnowledgeUI();
-        OnKnowledgeChanged?.Invoke(Knowledge);
-    }
-
-    private void UpdateKnowledgeUI()
+    private void UpdateKnowledgeUI(int value)
     {
         if (knowledgeText != null)
-            knowledgeText.text = Knowledge.ToString();
+            knowledgeText.text = value.ToString();
     }
 
     private void Save()
     {
-        PlayerPrefs.SetInt(saveKey, Knowledge);
+        PlayerPrefs.SetInt(saveKey, knowledge.Value);
         PlayerPrefs.Save();
     }
 }

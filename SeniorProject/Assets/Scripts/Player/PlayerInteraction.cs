@@ -1,9 +1,9 @@
-
+using TMPro;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
 
-public class PlayerInteraction : MonoBehaviour
+public class PlayerInteraction : NetworkBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform playerTransform;
@@ -23,17 +23,18 @@ public class PlayerInteraction : MonoBehaviour
         if (playerTransform == null)
             playerTransform = transform;
 
-        if (promptPanel != null)
-            promptPanel.gameObject.SetActive(false);
-
-        if (promptText != null)
-            promptText.gameObject.SetActive(false);
+        HidePrompt();
     }
 
     private void Update()
     {
-        if (GameManager.IsGameplayBlocked ||
-            (questionUI != null && questionUI.IsOpen))
+        if (!IsOwner || !PlayerStateController.GameHasStarted)
+        {
+            HidePrompt();
+            return;
+        }
+
+        if (GameManager.IsGameplayBlocked || (questionUI != null && questionUI.IsOpen))
         {
             currentInteractable = null;
             currentInteractableBehaviour = null;
@@ -107,16 +108,19 @@ public class PlayerInteraction : MonoBehaviour
             return;
 
         promptText.text = message;
-        promptPanel.gameObject.SetActive(true);
         promptText.gameObject.SetActive(true);
+
+        if (promptPanel != null)
+            promptPanel.SetActive(true);
     }
 
     private void HidePrompt()
     {
         if (promptText != null)
             promptText.gameObject.SetActive(false);
+
         if (promptPanel != null)
-            promptPanel.gameObject.SetActive(false);
+            promptPanel.SetActive(false);
     }
 
     private void OnDrawGizmosSelected()

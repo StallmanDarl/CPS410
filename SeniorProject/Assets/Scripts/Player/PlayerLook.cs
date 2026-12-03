@@ -1,7 +1,8 @@
+using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerInputHandler))]
-public class PlayerLook : MonoBehaviour
+public class PlayerLook : NetworkBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform cameraPivot;
@@ -20,15 +21,35 @@ public class PlayerLook : MonoBehaviour
         inputHandler = GetComponent<PlayerInputHandler>();
     }
 
-    private void Start()
+    public override void OnNetworkSpawn()
     {
-        LockCursor();
+        base.OnNetworkSpawn();
+
+        if (!IsOwner)
+            return;
+
+        if (PlayerStateController.GameHasStarted && !GameManager.IsGameplayBlocked)
+        {
+            LockCursor();
+        }
     }
 
     private void Update()
     {
-        if (GameManager.IsGameplayBlocked || (questionUI != null && questionUI.IsOpen))
+        if (!IsOwner)
             return;
+
+        if (!PlayerStateController.GameHasStarted ||
+            GameManager.IsGameplayBlocked ||
+            (questionUI != null && questionUI.IsOpen))
+        {
+            return;
+        }
+
+        if (Cursor.lockState != CursorLockMode.Locked)
+        {
+            LockCursor();
+        }
 
         HandleLook();
     }

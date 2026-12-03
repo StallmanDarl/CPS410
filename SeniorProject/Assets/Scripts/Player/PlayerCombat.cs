@@ -1,7 +1,8 @@
+using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerInputHandler))]
-public class PlayerCombat : MonoBehaviour
+public class PlayerCombat : NetworkBehaviour
 {
     [Header("References")]
     [SerializeField] private Camera playerCamera;
@@ -20,13 +21,20 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.IsGameplayBlocked || (questionUI != null && questionUI.IsOpen))
+        if (!IsOwner)
             return;
+
+        if (GameManager.IsGameplayBlocked || (questionUI != null && questionUI.IsOpen))
+        {
+            inputHandler.ClearOneFrameInputs();
+            return;
+        }
 
         if (!inputHandler.AttackPressed)
             return;
 
         Attack();
+        inputHandler.ClearOneFrameInputs();
     }
 
     private void Attack()
@@ -41,11 +49,32 @@ public class PlayerCombat : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, attackRange))
         {
-            EnemyHealth enemy =
-                hit.collider.GetComponentInParent<EnemyHealth>();
-
+            EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
             if (enemy != null)
-                enemy.TakeDamage(attackDamage);
+            {
+                NetworkObject enemyNetObj = enemy.GetComponent<NetworkObject>();
+                if (IsServer)
+                {
+                    enemy.TakeDamage(attackDamage);
+                }
+                else if (enemyNetObj != null)
+                {
+                    RequestEnemyDamageServerRpc(enemyNetObj.NetworkObjectId, attackDamage);
+                }
+            }
+        }
+    }
+
+    [Rpc(SendTo.Server)]
+    private void RequestEnemyDamageServerRpc(ulong enemyNetworkObjectId, int damage)
+    {
+        if (NetworkManager.Singleton == null || !NetworkManager.Singleton.SpawnManager.SpawnedObjects.TryGetValue(enemyNetworkObjectId, out NetworkObject enemyObj))
+            return;
+
+        EnemyHealth enemy = enemyObj.GetComponent<EnemyHealth>();
+        if (enemy != null)
+        {
+            enemy.TakeDamage(damage);
         }
     }
 }
