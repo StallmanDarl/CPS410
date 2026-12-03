@@ -1,7 +1,8 @@
 using UnityEngine;
+using Unity.Netcode;
 
 [RequireComponent(typeof(PlayerInputHandler))]
-public class PlayerCombat : MonoBehaviour
+public class PlayerCombat : NetworkBehaviour 
 {
     [Header("References")]
     [SerializeField] private Camera playerCamera;
@@ -20,16 +21,20 @@ public class PlayerCombat : MonoBehaviour
 
     private void Update()
     {
+        if (!IsOwner || !PlayerStateController.GameHasStarted)
+            return;
+
         if (questionUI != null && questionUI.IsOpen)
             return;
 
         if (!inputHandler.AttackPressed)
             return;
 
-        Attack();
+        SubmitAttackServerRpc();
     }
 
-    private void Attack()
+    [ServerRpc]
+    private void SubmitAttackServerRpc()
     {
         if (playerCamera == null)
             return;
@@ -41,11 +46,12 @@ public class PlayerCombat : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, attackRange))
         {
-            EnemyHealth enemy =
-                hit.collider.GetComponentInParent<EnemyHealth>();
+            EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
 
             if (enemy != null)
+            {
                 enemy.TakeDamage(attackDamage);
+            }
         }
     }
 }

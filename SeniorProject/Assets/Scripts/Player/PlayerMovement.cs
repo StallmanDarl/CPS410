@@ -1,8 +1,10 @@
+using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
 [RequireComponent(typeof(PlayerInputHandler))]
-public class PlayerMovement : MonoBehaviour
+
+public class PlayerMovement : NetworkBehaviour
 {
     [Header("Movement")]
     [SerializeField] private float walkSpeed = 5f;
@@ -31,6 +33,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (!IsOwner) return;
+
         if (questionUI != null && questionUI.IsOpen)
             return;
 
@@ -38,6 +42,8 @@ public class PlayerMovement : MonoBehaviour
         HandleGravity();
         HandleJump();
         ApplyMovement();
+
+        inputHandler.ClearOneFrameInputs();
     }
 
     private void HandleMovement()

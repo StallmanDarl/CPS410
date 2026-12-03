@@ -1,7 +1,8 @@
+using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerInputHandler))]
-public class PlayerLook : MonoBehaviour
+public class PlayerLook : NetworkBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform cameraPivot;
@@ -27,7 +28,7 @@ public class PlayerLook : MonoBehaviour
 
     private void Update()
     {
-        if (questionUI != null && questionUI.IsOpen)
+        if (!IsOwner || questionUI != null && questionUI.IsOpen)
             return;
 
         HandleLook();
@@ -58,6 +59,7 @@ public class PlayerLook : MonoBehaviour
 
     private void LockCursor()
     {
+        if (!PlayerStateController.GameHasStarted) return;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }

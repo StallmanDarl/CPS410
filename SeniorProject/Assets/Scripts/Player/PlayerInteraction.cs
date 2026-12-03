@@ -1,11 +1,9 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
-using Unity.AppUI.UI;
-using Unity.VisualScripting;
+using Unity.Netcode; // Required for NetworkBehaviour
 
-public class PlayerInteraction : MonoBehaviour
+public class PlayerInteraction : NetworkBehaviour // Changed from MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform playerTransform;
@@ -25,15 +23,18 @@ public class PlayerInteraction : MonoBehaviour
         if (playerTransform == null)
             playerTransform = transform;
 
-        if (promptPanel != null)
-            promptPanel.gameObject.SetActive(false);
-
-        if (promptText != null)
-            promptText.gameObject.SetActive(false);
+        HidePrompt();
     }
 
     private void Update()
     {
+        // CRITICAL: If this player object doesn't belong to us, OR if the game hasn't started yet, do nothing!
+        if (!IsOwner || !PlayerStateController.GameHasStarted)
+        {
+            HidePrompt();
+            return;
+        }
+
         if (questionUI != null && questionUI.IsOpen)
         {
             currentInteractable = null;
@@ -104,11 +105,11 @@ public class PlayerInteraction : MonoBehaviour
 
     private void ShowPrompt(string message)
     {
-        if (promptText == null)
+        if (promptText == null || promptPanel == null)
             return;
 
         promptText.text = message;
-        promptPanel.gameObject.SetActive(true);
+        promptPanel.SetActive(true);
         promptText.gameObject.SetActive(true);
     }
 
@@ -117,7 +118,7 @@ public class PlayerInteraction : MonoBehaviour
         if (promptText != null)
             promptText.gameObject.SetActive(false);
         if (promptPanel != null)
-            promptPanel.gameObject.SetActive(false);
+            promptPanel.SetActive(false);
     }
 
     private void OnDrawGizmosSelected()

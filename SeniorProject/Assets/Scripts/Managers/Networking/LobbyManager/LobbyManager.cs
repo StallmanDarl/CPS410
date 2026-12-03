@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using Unity.Services.Core;
@@ -15,6 +16,8 @@ public class LobbyManager : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private TMP_InputField joinCodeInput;
     [SerializeField] private TextMeshProUGUI joinCodeText;
+    [SerializeField] private string startingGameScene;
+    [SerializeField] private UnityEngine.UI.Button startButton;
 
     private async void Start()
     {
@@ -46,6 +49,7 @@ public class LobbyManager : MonoBehaviour
             //Starts hosting
             NetworkManager.Singleton.StartHost();
             UnityEngine.Debug.Log("Hosting game with code: " + joinCode);
+            startButton.gameObject.SetActive(true);
         }
         catch (RelayServiceException e)
         {
@@ -76,4 +80,28 @@ public class LobbyManager : MonoBehaviour
             UnityEngine.Debug.LogError(e);
         }
     }
+
+    public void StartGame()
+    {
+        // Ensure only the server/host can trigger the game start
+        if (NetworkManager.Singleton.IsServer || NetworkManager.Singleton.IsHost)
+        {
+            if (string.IsNullOrEmpty(startingGameScene))
+            {
+                UnityEngine.Debug.LogError("[LobbyManager] Starting Game Scene name is empty! Please assign it in the Inspector.");
+                return;
+            }
+
+            UnityEngine.Debug.Log($"[LobbyManager] Loading game scene: {startingGameScene}");
+
+            // This instructs Netcode to command all connected clients to transition scenes together
+            PlayerStateController.GameHasStarted = true;
+            NetworkManager.Singleton.SceneManager.LoadScene(startingGameScene, LoadSceneMode.Single);
+        }
+        else
+        {
+            UnityEngine.Debug.LogWarning("[LobbyManager] Only the host can start the game.");
+        }
+    }
+
 }

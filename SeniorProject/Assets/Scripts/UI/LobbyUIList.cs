@@ -1,8 +1,6 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
-using System.Collections.Generic;
-using System.Security.Cryptography;
+using Unity.Netcode;
 
 public class LobbyUIList : MonoBehaviour
 {
@@ -24,27 +22,37 @@ public class LobbyUIList : MonoBehaviour
             Destroy(child.gameObject);
         }
 
-        PlayerNetworkSetup[] allPlayers = FindObjectsOfType<PlayerNetworkSetup>();
+        if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsClient) return;
 
-        foreach (var player in allPlayers)
+        foreach (var client in NetworkManager.Singleton.ConnectedClientsList)
         {
             GameObject newRow = Instantiate(playerRowPrefab, contentPanel);
 
             TextMeshProUGUI nameText = newRow.GetComponentInChildren<TextMeshProUGUI>();
-            if (nameText != null )
+            if (nameText != null)
             {
-                string playerName = player.syncedUsername.Value.ToString();
+                string playerName = $"Player {client.ClientId}";
 
-                if (string.IsNullOrEmpty(playerName) || playerName == "Unassigned") 
+                if (client.PlayerObject != null)
                 {
-                    playerName = "Connecting...";
+                    PlayerNetworkSetup networkSetup = client.PlayerObject.GetComponent<PlayerNetworkSetup>();
+                    if (networkSetup != null)
+                    {
+                        string customName = networkSetup.syncedUsername.Value.ToString();
+                        if (!string.IsNullOrEmpty(customName) && customName != "Unassigned")
+                        {
+                            playerName = customName;
+                        }
+                    }
+                }
+
+                if (client.ClientId == NetworkManager.Singleton.LocalClientId)
+                {
+                    playerName += " (You)";
                 }
 
                 nameText.text = playerName;
             }
         }
-
     }
-   
 }
-
