@@ -1,18 +1,30 @@
+using System.Diagnostics;
+using Unity.Netcode;
 using UnityEngine;
 
-public class EnemyHealth : MonoBehaviour
+public class EnemyHealth : NetworkBehaviour
 {
     [Header("Health")]
     [SerializeField] private int maxHealth = 100;
 
-    private int currentHealth;
-    private bool isDead;
+    private NetworkVariable<int> currentHealth = new NetworkVariable<int>(
+        100,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
 
+    private bool isDead;
     private EnemyRespawner respawner;
 
-    private void Awake()
+    public override void OnNetworkSpawn()
     {
-        currentHealth = maxHealth;
+        base.OnNetworkSpawn();
+
+        if (IsServer)
+        {
+            currentHealth.Value = maxHealth;
+            isDead = false;
+        }
     }
 
     public void SetRespawner(EnemyRespawner owner)
@@ -22,28 +34,29 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (!IsServer)
+            return;
+
         if (isDead || damage <= 0)
             return;
 
-        currentHealth = Mathf.Max(0, currentHealth - damage);
+        currentHealth.Value = Mathf.Max(0, currentHealth.Value - damage);
 
-        Debug.Log(
+        UnityEngine.Debug.Log(
             "Enemy took " + damage +
-            " damage. Health: " + currentHealth
+            " damage. Health: " + currentHealth.Value
         );
 
-        if (currentHealth <= 0)
+        if (currentHealth.Value <= 0)
             Die();
     }
 
     private void Die()
     {
-        if (isDead)
+        if (!IsServer || isDead)
             return;
 
         isDead = true;
-
-        Debug.Log("Enemy died.");
 
         if (GameManager.Instance != null)
             GameManager.Instance.AddKnowledge(5);
@@ -51,12 +64,20 @@ public class EnemyHealth : MonoBehaviour
         if (respawner != null)
             respawner.NotifyEnemyDefeated(gameObject);
 
-        Destroy(gameObject);
+        NetworkObject netObj = GetComponent<NetworkObject>();
+        if (netObj != null && netObj.IsSpawned)
+        {
+            netObj.Despawn(true);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
     public int GetCurrentHealth()
     {
-        return currentHealth;
+        return currentHealth.Value;
     }
 
     public int GetMaxHealth()

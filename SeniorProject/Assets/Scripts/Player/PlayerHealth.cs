@@ -15,7 +15,6 @@ public class PlayerHealth : NetworkBehaviour
     [SerializeField] private TMP_Text healthText;
     [SerializeField] private DamageOverlayUI damageOverlay;
 
-    // Use a NetworkVariable so health is synchronized across clients and server
     private NetworkVariable<float> currentHealth = new NetworkVariable<float>(
         100f,
         NetworkVariableReadPermission.Everyone,
@@ -38,7 +37,6 @@ public class PlayerHealth : NetworkBehaviour
     {
         base.OnNetworkSpawn();
 
-        // Server initializes the health value
         if (IsServer)
         {
             currentHealth.Value = maxHealth;
@@ -47,7 +45,6 @@ public class PlayerHealth : NetworkBehaviour
         spawnPosition = transform.position;
         spawnRotation = transform.rotation;
 
-        // Subscribe to changes so UI updates automatically for everyone
         currentHealth.OnValueChanged += OnHealthChanged;
         UpdateHealthUI(currentHealth.Value);
     }
@@ -125,7 +122,6 @@ public class PlayerHealth : NetworkBehaviour
 
         yield return new WaitForSeconds(respawnDelay);
 
-        // Request server to reset position and health
         PerformRespawnClientRpc();
 
         respawning = false;
